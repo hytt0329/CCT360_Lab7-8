@@ -1,6 +1,11 @@
 // Lab 7 &8: Campus Cafe page (index.html). Test after each step.
+
 // If you use an AI tool, describe how you used it in a comment here.
-//asked AI tool for instruction clairification, and error checking
+//I asked AI tool for instruction clairification, and error checking
+//assist with adapting code from the Week 11 class walkthrough
+//and confirmed the javascript functions.
+
+
 // PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
 
@@ -40,15 +45,12 @@ themeBtn.addEventListener("click", () => {
 });
 
 // PART C: CARDS FROM THE ARRAY
-// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
-// - cardHTML(item): returns the HTML for one card
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
+
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
+// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
 function priceLabel(price) {
     if (price === 0) {
         return "Free";
@@ -58,7 +60,7 @@ function priceLabel(price) {
     return "$" + price;
 }
 
-
+// - cardHTML(item): returns the HTML for one card
 function cardHTML(item) {
     return `
         <div class="col-12 md:col-6 lg:col-4">
@@ -73,12 +75,15 @@ function cardHTML(item) {
         </div>`;
 }
 
+// Draw the cards into #tourList.
 const tourList = document.querySelector("#tourList");
 tourList.innerHTML = items.map(cardHTML).join("");
 
 const savedIds = [];
 const savedCount = document.querySelector("#savedCount");
 
+
+// Toggle Save/Saved buttons and update the saved counter.
 tourList.addEventListener("click", event => {
     const btn = event.target.closest(".save-btn");
     if (!btn) return;
